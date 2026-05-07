@@ -1,0 +1,36 @@
+[window]
+decorations = "None"
+
+[colors.bright]
+black = "0x37474f"
+blue = "0x81d4fa"
+cyan = "0x26a69a"
+green = "0x9ccc65"
+magenta = "0xad1457"
+red = "0xffa74d"
+white = "0xeceff1"
+yellow = "0xffa000"
+
+[colors.normal]
+black = "0x263238"
+blue = "0x03a9f4"
+cyan = "0x009688"
+green = "0x8bc34a"
+magenta = "0xe91e63"
+red = "0xff9800"
+white = "0xcfd8dc"
+yellow = "0xffc107"
+
+[colors.primary]
+background = "0x263238"
+foreground = "0xeceff1"
+
+[terminal.shell]
+program = "/usr/local/bin/zellij"
+
+[font]
+size = 13.0
+
+[font.normal]
+# family = "JetBrains Mono" # or your favorite font
+style = "Large"

@@ -1,0 +1,44 @@
+# Enable colors and change prompt:
+autoload -U colors && colors
+PS1="%B%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[green]%}@%{$fg[blue]%}%M %{$fg[magenta]%}%~%{$fg[red]%}]%{$reset_color%}$%b "
+
+# History in cache directory:
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE=~/.histfile
+
+# Basic auto/tab complete:
+autoload -U compinit
+zstyle ':completion:*' menu select
+zmodload zsh/complist
+compinit
+_comp_options+=(globdots)		# Include hidden files.
+
+
+# --- Ported from .bashrc ---
+
+# User specific environment
+# Ensure these are in path
+export PATH="/usr/bin/tex:$HOME/.local/bin:$HOME/bin:$PATH"
+
+# Load user specific aliases if they exist (assuming they are shell-agnostic)
+if [ -d ~/.bashrc.d ]; then
+	for rc in ~/.bashrc.d/*; do
+		if [ -f "$rc" ]; then
+			. "$rc"
+		fi
+	done
+fi
+
+# FZF integration
+eval "$(fzf --zsh)"
+
+# Zoxide integration
+eval "$(zoxide init zsh)"
+
+# Zsh autosuggestions
+source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# Zsh syntax highlighting
+# Note: syntax highlighting should ideally be at the end of .zshrc
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
